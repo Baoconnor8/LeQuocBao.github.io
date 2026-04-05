@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ===================== SEO Meta Tags ===================== -->
+    <title>Bao Connor – Junior Web Developer CV</title>
+    <meta name="description" content="Personal CV of Bao Connor – a passionate Computer Science student and junior web developer based in Ho Chi Minh City." />
+    <meta name="author" content="Bao Connor" />
+    <meta name="keywords" content="Bao Connor, web developer, HTML, CSS, JavaScript, CV, portfolio, HCMIU" />
+
+    <!-- ===================== Open Graph Tags ===================== -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:title"       content="Bao Connor – Junior Web Developer CV" />
+    <meta property="og:description" content="Personal CV of Bao Connor – a passionate Computer Science student based in Ho Chi Minh City." />
+    <meta property="og:url"         content="https://baoconnor.github.io/" />
+    <meta property="og:image"       content="https://baoconnor.github.io/assets/og-preview.png" />
+    <meta property="og:locale"      content="en_US" />
+
+    <!-- ===================== Favicon (emoji data-URI) ===================== -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>" />
+
+    <!-- ===================== Google Font ===================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+    <!-- ===================== Styles ===================== -->
+    <style>
+      /* ── CSS Variables ── */
+      :root {
+        --cream:   #f9f6f0;
+        --ink:     #1a1a2e;
+        --rust:    #c0392b;
+        --muted:   #7a7a8c;
+        --border:  #d9d4c9;
+        --accent:  #2c6e91;
+        --font-heading: 'Playfair Display', Georgia, serif;
+        --font-body:    'DM Sans', system-ui, sans-serif;
+      }
+
+      /* ── Reset & Base ── */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: var(--font-body);
+        background-color: var(--cream);
+        color: var(--ink);
+        font-size: 16px;
+        line-height: 1.7;
+        padding: 2rem 1rem 4rem;
+      }
+
+      /* ── Page wrapper ── */
+      .cv-wrapper {
+        max-width: 760px;
+        margin: 0 auto;
+        background: #fff;
+        border: 1px solid var(--border);
+        padding: 3.5rem 3.5rem 4rem;
+        box-shadow: 0 8px 40px rgba(26,26,46,.08);
+      }
+
+      /* ── Header rule ── */
+      .cv-wrapper::before {
+        content: '';
+        display: block;
+        width: 60%;
+        height: 3px;
+        background: var(--ink);
+        margin-bottom: 2rem;
+      }
+
+      /* ── Name & title ── */
+      header h1 {
+        font-family: var(--font-heading);
+        font-size: 2.6rem;
+        font-weight: 600;
+        letter-spacing: -.5px;
+        line-height: 1.1;
+        color: var(--ink);
+      }
+
+      header .job-title {
+        color: var(--accent);
+        font-size: .95rem;
+        font-weight: 500;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        margin-top: .35rem;
+      }
+
+      /* ── Contact block ── */
+      .contact-info {
+        margin-top: 1.2rem;
+        font-size: .9rem;
+        color: var(--muted);
+        line-height: 1.9;
+      }
+
+      .contact-info a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .contact-info a:hover { color: var(--accent); text-decoration: underline; }
+
+      /* ── Divider ── */
+      .section-divider {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 2rem 0 1.6rem;
+      }
+
+      /* ── Section label ── */
+      .section-label {
+        font-size: .78rem;
+        font-weight: 500;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: .8rem;
+      }
+
+      /* ── Skills ── */
+      .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        list-style: none;
+      }
+
+      .skills-list li {
+        background: var(--cream);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        padding: .25rem .75rem;
+        font-size: .88rem;
+        font-weight: 400;
+      }
+
+      /* ── Education & Experience entries ── */
+      .entry { margin-bottom: 1.8rem; }
+      .entry:last-child { margin-bottom: 0; }
+
+      .entry-title {
+        font-family: var(--font-heading);
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .entry-subtitle {
+        font-size: .9rem;
+        color: var(--muted);
+        margin-top: .1rem;
+      }
+
+      .entry-description {
+        margin-top: .5rem;
+        font-size: .92rem;
+        color: var(--ink);
+      }
+
+      .entry ul {
+        margin-top: .4rem;
+        padding-left: 1.3rem;
+      }
+
+      .entry ul li { margin-bottom: .25rem; font-size: .92rem; }
+
+      .entry-skills {
+        margin-top: .5rem;
+        font-size: .85rem;
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      /* ── Online links ── */
+      .links-list { list-style: none; }
+      .links-list li { margin-bottom: .4rem; }
+      .links-list a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: .92rem;
+      }
+      .links-list a:hover { text-decoration: underline; }
+      .links-list span.link-label {
+        display: inline-block;
+        width: 90px;
+        color: var(--muted);
+        font-size: .85rem;
+      }
+
+      /* ── Footer ── */
+      footer {
+        margin-top: 2.5rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid var(--border);
+        font-size: .8rem;
+        color: var(--muted);
+        text-align: right;
+      }
+
+      /* ── Responsive ── */
+      @media (max-width: 600px) {
+        .cv-wrapper { padding: 2rem 1.5rem 3rem; }
+        header h1   { font-size: 2rem; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ─────────────── Main CV container ─────────────── -->
+    <main class="cv-wrapper" role="main">
+
+      <!-- ── HEADER ── -->
+      <header>
+        <h1>Le Quoc Bao</h1>
+        <p class="job-title">Junior Frontend Developer &amp; CS Student</p>
+
+        <address class="contact-info" aria-label="Contact information">
+          Group 10, Ben Dinh neighborhood<br />
+          Ho Chi Minh City, Vietnam<br />
+          <a href="tel:+84766397786">(+84) 766-397-786</a><br />
+          <a href="mailto:baole5536@gmail.com">baole5536@gmail.com</a>
+        </address>
+      </header>
+
+      <!-- ── SKILLS ── -->
+      <hr class="section-divider" aria-hidden="true" />
+
+      <section aria-labelledby="skills-heading">
+        <h2 class="section-label" id="skills-heading">Skills</h2>
+        <ul class="skills-list">
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>JavaScript</li>
+          <li>Python</li>
+          <li>MySQL</li>
+          <li>Git &amp; GitHub</li>
+          <li>Responsive Design</li>
+          <li>Figma</li>
+          <li>Technical Writing</li>
+        </ul>
+      </section>
+
+      <!-- ── EDUCATION ── -->
+      <hr class="section-divider" aria-hidden="true" />
+
+      <section aria-labelledby="education-heading">
+        <h2 class="section-label" id="education-heading">Education</h2>
+
+        <article class="entry">
+          <h3 class="entry-title">
+            International University (IU) – HCMC National University
+          </h3>
+          <p class="entry-subtitle">
+            B.Sc. in Computer Science &nbsp;·&nbsp; Sep 2024 – Present
+          </p>
+          <p class="entry-description">
+            Studying core subjects including Web Application Development,
+            Theoretical Models in Computing, Data Structures &amp; Algorithms,
+            and Database Systems. Maintaining a strong GPA and actively
+            participating in the IU Coding Club.
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3 class="entry-title">
+            Le Thanh Tong High School
+          </h3>
+          <p class="entry-subtitle">
+            High School Diploma &nbsp;·&nbsp; Sep 2021 – Jun 2024
+          </p>
+          <p class="entry-description">
+            Graduated with distinction. Represented the school at the city-level
+            English Olympiad.
+          </p>
+        </article>
+      </section>
+
+      <!-- ── EXPERIENCE ── -->
+      <hr class="section-divider" aria-hidden="true" />
+
+      <section aria-labelledby="experience-heading">
+        <h2 class="section-label" id="experience-heading">Experience</h2>
+
+        <article class="entry">
+          <h3 class="entry-title">
+            IU Coding Club – Web Team Member
+          </h3>
+          <p class="entry-subtitle">Jan 2025 – Present</p>
+          <ul>
+            <li>Maintained the club's official website and event announcement pages.</li>
+            <li>Organised two internal workshops on HTML &amp; CSS fundamentals.</li>
+            <li>Helped juniors debug code and understand web concepts.</li>
+          </ul>
+          <p class="entry-skills">
+            Skills used: HTML5, CSS3, GitHub Pages
+          </p>
+        </article>
+      </section>
+
+      <!-- ── PROJECTS ── -->
+      <hr class="section-divider" aria-hidden="true" />
+
+      <section aria-labelledby="projects-heading">
+        <h2 class="section-label" id="projects-heading">Projects</h2>
+
+        <article class="entry">
+          <h3 class="entry-title">Personal Portfolio Website</h3>
+          <p class="entry-subtitle">HTML · CSS · GitHub Pages &nbsp;·&nbsp; 2025</p>
+          <p class="entry-description">
+            A multi-page responsive portfolio showcasing personal projects,
+            deployed on GitHub Pages with W3C-validated markup and a passing
+            Lighthouse accessibility score.
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3 class="entry-title">Numerical Methods Lab Tool</h3>
+          <p class="entry-subtitle">Python · Matplotlib · NumPy &nbsp;·&nbsp; 2026</p>
+          <p class="entry-description">
+            Python scripts implementing root-finding algorithms (Newton-Raphson,
+            Secant, Fixed-Point Iteration) with auto-generated convergence tables
+            and visualisation plots for the Theoretical Models in Computing course.
+          </p>
+        </article>
+      </section>
+
+      <!-- ── ONLINE PRESENCE ── -->
+      <hr class="section-divider" aria-hidden="true" />
+
+      <section aria-labelledby="online-heading">
+        <h2 class="section-label" id="online-heading">Across the Internet</h2>
+        <ul class="links-list">
+          <li>
+            <span class="link-label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/le-quoc-bao-b094a032b/" target="_blank" rel="noopener noreferrer">
+              linkedin.com/in/LeQuocBao
+            </a>
+          </li>
+          <li>
+            <span class="link-label">GitHub</span>
+            <a href="https://github.com/Baoconnor8" target="_blank" rel="noopener noreferrer">
+              github.com/baoconnor
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ── FOOTER ── -->
+      <footer>
+        <p>Last updated: March 2026 &nbsp;·&nbsp; Le Quoc Bao</p>
+      </footer>
+
+    </main>
+  </body>
+</html>
